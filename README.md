@@ -93,7 +93,6 @@ SmartVoyage/
 ├── tests/                        # 116 个离线 unittest
 ├── .github/workflows/ci.yml      # GitHub Actions：编译检查 + 116 个单测
 ├── image/                        # README 页面截图
-├── docs/                         # 审查基线等文档
 ├── start_all.ps1 / start_all.bat # 一键启动 7 个进程
 ├── stop_all.ps1 / stop_all.bat   # 按 PID 停止脚本托管的服务
 ├── Dockerfile / supervisord.conf # 单容器镜像与 7 进程托管
