@@ -1,5 +1,7 @@
 # SmartVoyage · 智能旅行助手
 
+[![CI](https://github.com/Runingl/SmartVoyage/actions/workflows/ci.yml/badge.svg)](https://github.com/Runingl/SmartVoyage/actions/workflows/ci.yml)
+
 > 一句话出行需求 → 意图识别 → 任务规划 → 3 个 A2A 专家按依赖协作 → 结构化契约归一 → 汇总回复。
 > 一个把**多智能体编排、协议分层、状态契约与降级策略**做完整的**单用户本地演示项目**。
 
@@ -18,7 +20,15 @@
 
 ![多专家协作对话](image/image02.png)
 
-## 二、演示流程
+## 二、技术亮点
+
+- **协议分层架构**：3 个 MCP 工具服务（13 个工具）+ 3 个 A2A 专家 + 1 个 API，共 7 个进程解耦部署，注册表懒加载并缓存探测结果。
+- **依赖感知编排**：意图识别与日期归一后，独立查询并发调度，多意图有依赖时生成计划分层执行；计划最多 8 步，解析失败自动回退。
+- **契约化输出与降级**：专家结果统一为 `ExpertResult` 四态契约；天气支持三数据源降级，Milvus 不可用仅影响旅游团 RAG。
+- **分层记忆与安全前端**：短期记忆持久化 MySQL（最多 20 条 / 8000 字符），清空失败保留原状态；SSE 流式输出，原生前端零构建并严格符合 CSP。
+- **工程质量**：116 个离线单测 + GitHub Actions CI；一键启动脚本支持端口检查与失败回滚；Docker 单容器由 supervisord 托管。
+
+## 三、演示流程
 
 ```mermaid
 flowchart LR
@@ -48,7 +58,7 @@ flowchart LR
 
 > 演示数据仅覆盖 12 月 31 日北京→成都的票务与成都的演出、租车、天气、旅游团。询问北京→上海高铁或未给城市/日期的演出时，会得到“暂无匹配 / 请补充信息”的降级回复，这是预期行为。
 
-## 三、项目结构
+## 四、项目结构
 
 ```text
 SmartVoyage/
@@ -81,6 +91,7 @@ SmartVoyage/
 │   ├── spider_weather.py         # 天气采集（和风 → NMC → Open-Meteo）
 │   └── format.py                 # 日期序列化工具
 ├── tests/                        # 116 个离线 unittest
+├── .github/workflows/ci.yml      # GitHub Actions：编译检查 + 116 个单测
 ├── image/                        # README 页面截图
 ├── docs/                         # 审查基线等文档
 ├── start_all.ps1 / start_all.bat # 一键启动 7 个进程
@@ -94,7 +105,7 @@ SmartVoyage/
 └── .env.example                  # 环境变量模板（仅占位符）
 ```
 
-## 四、快速开始
+## 五、快速开始
 
 **环境要求**
 
@@ -235,7 +246,17 @@ foreach ($f in Get-ChildItem static\js\*.js) {
 }
 ```
 
-## 五、已知限制与后续方向
+### 8. 测试与 CI
+
+本地运行离线单元测试（不依赖 MySQL、Milvus 与外部模型）：
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions 工作流 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 会在向 `main` 推送或提交 Pull Request 时自动执行：安装 Python 3.12 与 `requirements.txt` 依赖 → `compileall` 编译检查 → 运行全部 116 个单测。运行结果可在仓库 Actions 页面或顶部 CI 徽章查看。
+
+## 六、已知限制与后续方向
 
 **已知限制**
 
@@ -253,6 +274,10 @@ foreach ($f in Get-ChildItem static\js\*.js) {
 - 增加鉴权、会话隔离与接口限流
 - 将专家意图也改为真正的 token 级流式输出
 - 记忆增量写入与执行轨迹持久化
-- 补充集成测试 / 端到端测试与 CI
+- 补充集成测试 / 端到端测试
 - 增加结构化日志、指标与链路追踪
 - 将 MySQL、Milvus 与应用一起编排为完整 compose，并补充健康检查与备份脚本
+
+## 七、许可证
+
+本项目基于 [MIT License](LICENSE) 开源。
