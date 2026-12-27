@@ -1,0 +1,1 @@
+"""SmartVoyage 单元测试包（标准库 unittest，无第三方依赖）。"""

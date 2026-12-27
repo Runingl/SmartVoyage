@@ -1,0 +1,33 @@
+# 环境变量文件（含密钥，禁止提交）
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 日志与本地运行产物
+*.log
+logs/
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 本地演示截图与分享包（体积大、含本机路径，不纳入版本库）
+.screenshots/
+.trae-html-share-packages/
+
+# 测试与覆盖率产物
+.coverage
+htmlcov/
+coverage.xml

@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="SmartVoyage · 智能旅行助手">
+  <title>SmartVoyage · 智能旅行助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314302b'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23f2c57c' stroke-width='3'/%3E%3Cpath d='M40 24L28 28l-4 12 12-4z' fill='%23f2c57c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/base.css?v=20261226-11">
+  <link rel="stylesheet" href="/static/css/layout.css?v=20261226-11">
+  <link rel="stylesheet" href="/static/css/components.css?v=20261226-11">
+  <link rel="stylesheet" href="/static/css/panels.css?v=20261226-11">
+</head>
+<body>
+  <!-- 内联 SVG 图标符号 -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5.3-5.3 2.2 2.2-5.3z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.3 7.6L3 21l1.9-5.2A8.5 8.5 0 1121 11.5z"/></symbol>
+      <symbol id="i-memory" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+      <symbol id="i-trace" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7h5"/></symbol>
+      <symbol id="i-agents" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5M9 13h.01M15 13h.01M9 16h6"/><circle cx="12" cy="4" r="1.2"/></symbol>
+      <symbol id="i-weather" viewBox="0 0 24 24"><path d="M17.5 18a4 4 0 00.5-7.97A6 6 0 006.3 9.5 4.2 4.2 0 007 18z"/><path d="M8 4.5v1.6M4.6 8H3M5.6 5.6l1.1 1.1M20 8h1.4"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9a2 2 0 002-2h14a2 2 0 002 2v2a2.5 2.5 0 000 5v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2.5 2.5 0 000-5z"/><path d="M14 8v8" stroke-dasharray="2 2.5"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 4L3 11l7 2 2 7z"/><path d="M10 13l4-4"/></symbol>
+      <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 21l1.5-4M15 21l-1.5-4M9 13.5h.01M15 13.5h.01"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-3l2-5h12l2 5v3"/><path d="M2.5 16h19M7 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 20a6.8 6.8 0 0113.6 0"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5A4.5 4.5 0 0121 19"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19l6.5-11 4 6 2.5-3.5L21 19z"/><circle cx="18" cy="6" r="2"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/><path d="M11 14l9-10"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.5 6.5"/><path d="M20 4v7h-7"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.4 6.6 6.6 2.4-6.6 2.4L12 20.5l-2.4-6.6L3 11.5l6.6-2.4z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar__glow" aria-hidden="true"></div>
+      <div class="brand">
+        <span class="brand__mark"><svg class="icon"><use href="#i-compass"/></svg></span>
+        <span class="brand__text">
+          <span class="brand__name">SmartVoyage</span>
+          <span class="brand__sub">智能旅行向导</span>
+        </span>
+        <button class="sidebar__close icon-btn" id="sidebarClose" type="button" aria-label="收起导航">
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav" role="tablist" aria-label="功能导航">
+        <button class="nav__item is-active" id="navChat" type="button" data-view="chat">
+          <svg class="icon"><use href="#i-chat"/></svg><span>旅行对话</span>
+        </button>
+        <button class="nav__item" id="navMemory" type="button" data-panel="memory">
+          <svg class="icon"><use href="#i-memory"/></svg><span>我的偏好</span>
+          <span class="nav__badge" id="navMemoryBadge">0</span>
+        </button>
+        <button class="nav__item" id="navRuns" type="button" data-panel="runs">
+          <svg class="icon"><use href="#i-trace"/></svg><span>咨询记录</span>
+        </button>
+        <button class="nav__item" id="navAgents" type="button" data-panel="agents">
+          <svg class="icon"><use href="#i-agents"/></svg><span>服务能力</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__section">
+        <div class="sidebar__heading">今日灵感</div>
+        <div class="prompt-list" id="sidebarPrompts">
+          <button class="prompt-card" type="button" data-prompt="帮我推荐成都三日游必去的景点，并附上明天的天气">
+            <span class="prompt-card__icon"><svg class="icon"><use href="#i-mountain"/></svg></span>
+            <span class="prompt-card__text">成都三日游景点推荐</span>
+          </button>
+          <button class="prompt-card" type="button" data-prompt="12月31日北京到上海的高铁票还有哪些？">
+            <span class="prompt-card__icon"><svg class="icon"><use href="#i-train"/></svg></span>
+            <span class="prompt-card__text">北京到上海的高铁票</span>
+          </button>
+          <button class="prompt-card" type="button" data-prompt="查一下上海12月31日的天气情况，适合出行吗？">
+            <span class="prompt-card__icon"><svg class="icon"><use href="#i-weather"/></svg></span>
+            <span class="prompt-card__text">上海跨年天气如何</span>
+          </button>
+          <button class="prompt-card" type="button" data-prompt="上海出发的周边旅游团有哪些推荐？">
+            <span class="prompt-card__icon"><svg class="icon"><use href="#i-users"/></svg></span>
+            <span class="prompt-card__text">上海周边旅游团</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar__footer">
+        <div class="status-pill" id="sidebarStatus">
+          <span class="status-dot"></span>
+          <span class="status-pill__text">旅行助手正在准备…</span>
+        </div>
+        <div class="sidebar__meta" id="sidebarMeta">—</div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- 主区域 -->
+    <main class="main" id="main">
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" id="menuBtn" type="button" aria-label="打开导航">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+        <div class="topbar__title">
+          <h1>旅行对话</h1>
+          <p id="topbarSubtitle">告诉我你想去哪里，我来整理天气、票务与行程。</p>
+        </div>
+        <div class="topbar__actions">
+          <button class="ghost-btn" id="newChatBtn" type="button">
+            <svg class="icon"><use href="#i-refresh"/></svg><span>新对话</span>
+          </button>
+          <button class="ghost-btn ghost-btn--danger" id="clearMemoryBtn" type="button">
+            <svg class="icon"><use href="#i-trash"/></svg><span>清空记录</span>
+          </button>
+          <button class="primary-btn primary-btn--small" id="openPanelBtn" type="button">
+            <svg class="icon"><use href="#i-panel"/></svg><span>旅行档案</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 对话滚动区 -->
+      <section class="chat-scroll" id="chatScroll" aria-live="polite">
+        <div class="chat-inner" id="chatInner">
+          <!-- 欢迎屏 -->
+          <section class="hero" id="hero">
+            <div class="hero__aurora" aria-hidden="true"></div>
+            <div class="hero__art" aria-hidden="true">
+              <svg viewBox="0 0 640 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="486" cy="72" r="38" fill="#f3b26b" opacity="0.85"/>
+                <circle cx="486" cy="72" r="56" fill="#f3b26b" opacity="0.16"/>
+                <path d="M0 210C80 150 150 120 230 160C300 195 360 110 450 130C530 148 590 190 640 170V240H0V210Z" fill="#1f5f54" opacity="0.14"/>
+                <path d="M0 232C90 190 170 175 260 200C350 225 430 170 520 178C580 183 615 205 640 200V240H0V232Z" fill="#1f5f54" opacity="0.28"/>
+                <path d="M40 168C150 82 260 64 390 104C450 123 520 112 604 66" stroke="#d9774c" stroke-width="1.6" stroke-dasharray="2 8" stroke-linecap="round"/>
+                <circle cx="40" cy="168" r="5" fill="#d9774c"/>
+                <circle cx="40" cy="168" r="10" stroke="#d9774c" opacity="0.35"/>
+                <g transform="translate(598 60) rotate(-24)">
+                  <path d="M0 8L28 0L14 10L12 18L9 10Z" fill="#1f5f54"/>
+                </g>
+              </svg>
+            </div>
+            <p class="hero__eyebrow"><svg class="icon"><use href="#i-spark"/></svg>SmartVoyage · 你的 AI 旅行管家</p>
+            <h2 class="hero__title">把旅途的琐碎，<br>交给一位<span class="hero__accent">懂你的向导</span>。</h2>
+            <p class="hero__desc">天气、机票火车票、演出票、租车、旅游团、旅行保险与景点推荐——一句话，我替你问遍所有专家。</p>
+
+            <div class="hero__chips" id="heroChips">
+              <button class="suggest-chip" type="button" data-prompt="查询北京12月31日的天气，并推荐穿衣建议">
+                <svg class="icon"><use href="#i-weather"/></svg>北京跨年天气
+              </button>
+              <button class="suggest-chip" type="button" data-prompt="帮我推荐成都三日游必去的景点，并附上明天的天气">
+                <svg class="icon"><use href="#i-pin"/></svg>成都三日游
+              </button>
+              <button class="suggest-chip" type="button" data-prompt="12月31日上海到北京的机票有哪些？">
+                <svg class="icon"><use href="#i-plane"/></svg>上海飞北京
+              </button>
+              <button class="suggest-chip" type="button" data-prompt="成都有什么值得看的演唱会或者演出？">
+                <svg class="icon"><use href="#i-ticket"/></svg>成都演出票
+              </button>
+              <button class="suggest-chip" type="button" data-prompt="帮我看看三亚旅行意外险有什么推荐">
+                <svg class="icon"><use href="#i-shield"/></svg>旅行保险
+              </button>
+            </div>
+
+            <div class="capability-grid">
+              <article class="capability">
+                <span class="capability__icon capability__icon--sky"><svg class="icon"><use href="#i-weather"/></svg></span>
+                <h3>天气先知</h3>
+                <p>出发前查清目的地天气，穿衣与行程建议一并给出。</p>
+              </article>
+              <article class="capability">
+                <span class="capability__icon capability__icon--coral"><svg class="icon"><use href="#i-ticket"/></svg></span>
+                <h3>票务查询</h3>
+                <p>火车票、机票、演出票，按日期与城市精准检索。</p>
+              </article>
+              <article class="capability">
+                <span class="capability__icon capability__icon--moss"><svg class="icon"><use href="#i-car"/></svg></span>
+                <h3>行程服务</h3>
+                <p>租车、旅游团、旅行保险，一站式规划与预订。</p>
+              </article>
+              <article class="capability">
+                <span class="capability__icon capability__icon--amber"><svg class="icon"><use href="#i-mountain"/></svg></span>
+                <h3>灵感推荐</h3>
+                <p>结合天气与偏好，生成有温度的景点与路线推荐。</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 消息列表 -->
+          <div class="messages" id="messages"></div>
+        </div>
+      </section>
+
+      <!-- 输入区 -->
+      <div class="composer-wrap">
+        <div class="composer-meta" id="composerMeta" hidden>
+          <span class="composer-meta__dot"></span>
+          <span id="composerMetaText">向导正在思考…</span>
+        </div>
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="composer__field">
+            <textarea id="input" rows="1" maxlength="4000" placeholder="想去哪里？例如：帮我推荐成都三日游必去的景点，并查一下明天天气" aria-label="输入旅行需求"></textarea>
+          </div>
+          <button class="composer__send" id="sendBtn" type="submit" aria-label="发送消息" disabled>
+            <svg class="icon"><use href="#i-send"/></svg>
+          </button>
+        </form>
+        <p class="composer__hint">Enter 发送 · Shift + Enter 换行 · 内容由 AI 生成，请结合实际情况核对</p>
+      </div>
+    </main>
+
+    <!-- 旅行档案 -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="drawer" aria-label="旅行档案" aria-hidden="true">
+      <div class="drawer__head">
+        <div>
+          <p class="drawer__eyebrow">我的旅行</p>
+          <h2>旅行档案</h2>
+        </div>
+        <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭旅行档案">
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="drawer__tabs" role="tablist">
+        <button class="drawer__tab is-active" type="button" data-tab="memory">偏好</button>
+        <button class="drawer__tab" type="button" data-tab="runs">咨询记录</button>
+        <button class="drawer__tab" type="button" data-tab="agents">服务能力</button>
+      </div>
+      <div class="drawer__body" id="drawerBody">
+        <div class="panel" id="panelMemory" data-panel="memory">
+          <div class="panel__toolbar">
+            <span class="panel__title">记住的偏好</span>
+            <button class="link-btn" id="memoryRefresh" type="button"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button>
+          </div>
+          <div class="memory-profile" id="memoryProfile"></div>
+          <form class="profile-form" id="profileForm">
+            <input type="text" id="profileKey" maxlength="50" placeholder="偏好，如 座位喜好">
+            <input type="text" id="profileVal" maxlength="200" placeholder="值，如 靠窗 / 二等座">
+            <button class="mini-btn" type="submit"><svg class="icon"><use href="#i-plus"/></svg>记住</button>
+          </form>
+          <div class="panel__toolbar"><span class="panel__title">正在关注的行程</span></div>
+          <div class="memory-task" id="memoryTask"></div>
+          <div class="panel__toolbar"><span class="panel__title">最近对话</span></div>
+          <div class="memory-dialogue" id="memoryDialogue"></div>
+          <div class="panel__toolbar"><span class="panel__title">最近的查询</span></div>
+          <div class="memory-entities" id="memoryEntities"></div>
+        </div>
+
+        <div class="panel" id="panelRuns" data-panel="runs" hidden>
+          <div class="panel__toolbar">
+            <span class="panel__title">最近咨询</span>
+            <button class="link-btn" id="runsRefresh" type="button"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button>
+          </div>
+          <div class="runs-list" id="runsList"></div>
+          <div class="run-detail" id="runDetail" hidden></div>
+        </div>
+
+        <div class="panel" id="panelAgents" data-panel="agents" hidden>
+          <div class="panel__toolbar">
+            <span class="panel__title">旅行服务能力</span>
+            <button class="link-btn" id="agentsRefresh" type="button"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button>
+          </div>
+          <div class="agents-list" id="agentsList"></div>
+          <div class="panel__toolbar"><span class="panel__title">服务概览</span></div>
+          <div class="system-info" id="systemInfo"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 确认弹窗 -->
+    <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__panel">
+        <div class="modal__icon" id="modalIcon"><svg class="icon"><use href="#i-alert"/></svg></div>
+        <h3 class="modal__title" id="modalTitle">确认操作</h3>
+        <p class="modal__text" id="modalText"></p>
+        <div class="modal__actions">
+          <button class="ghost-btn" id="modalCancel" type="button">取消</button>
+          <button class="danger-btn" id="modalConfirm" type="button">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轻提示 -->
+    <div class="toasts" id="toasts" aria-live="assertive"></div>
+  </div>
+
+  <script type="module" src="/static/js/app.js?v=20261226-11"></script>
+</body>
+</html>
