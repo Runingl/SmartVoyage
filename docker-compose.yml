@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    image: smartvoyage:latest
+    container_name: smartvoyage
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      SMARTVOYAGE_API_HOST: 0.0.0.0
+      mysql_host: host.docker.internal
+      milvus_host: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

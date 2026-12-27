@@ -18,10 +18,10 @@ starlette==1.11.2
 requests==2.34.2
 uvicorn==0.58.0
 pytz==2026.6
-mcp==2.4.0  # 2.x 起 FastMCP 已改名为 MCPServer（mcp.server.mcpserver）
+mcp==2.4.0  
 python-dotenv==1.2.4
 pywin32==312; sys_platform == "win32"
-# json / datetime 为 Python 标准库内置模块，无需安装
+
 
 # ========== 二、全部传递依赖（pip freeze 固定版本） ==========
 aiohappyeyeballs==2.7.1
